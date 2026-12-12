@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Multiple Choice Test</string>
+
+    <!-- Intro screen -->
+    <string name="university">University of West Attica</string>
+    <string name="programme">MSc Computer Science and Applications</string>
+    <string name="course">Mobile Device Technology and Programming</string>
+    <string name="intro_title">Multiple Choice Test</string>
+    <string name="student_name">Elianna Kalodimou</string>
+    <string name="student_id">Student ID: mscict25019</string>
+    <string name="btn_start">Start</string>
 </resources>
