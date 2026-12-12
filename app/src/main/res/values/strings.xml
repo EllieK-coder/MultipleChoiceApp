@@ -9,4 +9,10 @@
     <string name="student_name">Elianna Kalodimou</string>
     <string name="student_id">Student ID: mscict25019</string>
     <string name="btn_start">Start</string>
+    <!-- Examinee form -->
+    <string name="examinee_title">Examinee details</string>
+    <string name="examinee_subtitle">Enter your name to begin the test.</string>
+    <string name="hint_name">Full name</string>
+    <string name="btn_start_test">Start test</string>
+    <string name="error_name_required">Please enter your name</string>
 </resources>

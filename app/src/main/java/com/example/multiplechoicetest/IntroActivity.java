@@ -39,7 +39,7 @@ public class IntroActivity extends AppCompatActivity {
         // Step 5: Start button opens the next screen
         Button btnStart = findViewById(R.id.btn_start);
         btnStart.setOnClickListener(v -> {
-            Intent intent = new Intent(IntroActivity.this, MainActivity.class);
+            Intent intent = new Intent(IntroActivity.this, ExamineeActivity.class);
             startActivity(intent);
             finish(); // Step 6: remove the intro from the back stack
         });
