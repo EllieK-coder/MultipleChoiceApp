@@ -16,7 +16,7 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 | Where the question bank lives | Hard-coded Java list · JSON file in `assets/` · pre-filled SQLite | Start with a **Java list** and move to **JSON in `assets/`** once the quiz works |
 | Where results are saved | `SharedPreferences` · `SQLiteOpenHelper` · Room | Whichever one the course taught. If it taught none, use **`SQLiteOpenHelper`** |
 | Timer type | One timer for the whole test · a timer per question | **Whole test** (simpler, and it matches "περιορισμένο χρόνο") |
-| Questions per test / time limit | e.g. 10 questions / 5 min | Store both as **constants** in one place so they're easy to change |
+| com.example.multiplechoicetest.Question per test / time limit | e.g. 10 questions / 5 min | Store both as **constants** in one place so they're easy to change |
 | Can the user skip a question? | Yes (counts as wrong) · No (Next disabled until an answer is picked) | **No** for v1 |
 | Shuffle the answers too? | Yes · No | **Yes**, but only once correctness is tracked by the answer itself, not by its position |
 | "Time of the test" | Start time · end time | **Start time**, stored as a `long` (millis) |
@@ -49,8 +49,8 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 **I will learn:** `EditText`, reading input with `getText()`, `putExtra` / `getStringExtra`
 
-### 3. Question model + small bank ⬜
-- [ ] `Question` class: text, list of answers, which answer is correct, optional image
+### 3. com.example.multiplechoicetest.Question model + small bank ⬜
+- [ ] `com.example.multiplechoicetest.Question` class: text, list of answers, which answer is correct, optional image
 - [ ] Image stored as a drawable resource id, with a value that means "no image"
 - [ ] 4–5 test questions: different answer counts (2, 3, 4, 5), at least one with an image
 - [ ] Bank kept in its own class (e.g. `QuestionBank`) so the storage can change later without touching the UI
@@ -62,9 +62,9 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 ## Stage 2: The quiz itself (Session 2, ~4h)
 
 ### 4. Quiz screen layout ⬜
-- [ ] Top bar: "Question 3/10" and the timer text
+- [ ] Top bar: "com.example.multiplechoicetest.Question 3/10" and the timer text
 - [ ] `ImageView` (hidden when the question has no image)
-- [ ] Question `TextView`
+- [ ] com.example.multiplechoicetest.Question `TextView`
 - [ ] An **empty** `RadioGroup` (answers get added from code)
 - [ ] Next / Finish button
 - [ ] Wrapped in a `ScrollView` so long questions + images fit on small screens
@@ -133,7 +133,7 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 ### 12. Rotation + lifecycle ⬜
 - [ ] Rotating mid-test keeps: the same questions, the current index, the selected answer, the score, the remaining time
-- [ ] Questions are **not** re-randomised on rotation
+- [ ] com.example.multiplechoicetest.Question are **not** re-randomised on rotation
 - [ ] The timer doesn't restart or duplicate on rotation
 - [ ] Decide what happens when the app goes to the background (a real exam clock keeps running)
 

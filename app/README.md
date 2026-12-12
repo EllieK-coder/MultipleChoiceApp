@@ -14,8 +14,8 @@ MSc Computer Science and Applications (Πληροφορική και Εφαρμ�
 - [ ] Opens on an activity showing the developer's student details
 - [ ] Asks for and records the examinee's details
 - [ ] A fixed number of questions, picked at random from a question bank
-- [ ] Questions can have different numbers of answers, with exactly one correct answer each
-- [ ] Questions can include a related image
+- [ ] com.example.multiplechoicetest.Question can have different numbers of answers, with exactly one correct answer each
+- [ ] com.example.multiplechoicetest.Question can include a related image
 - [ ] The test runs on a time limit
 - [ ] The result is shown at the end of the test
 - [ ] Saves and loads the examinee's name, the time of the test and the result
@@ -39,7 +39,7 @@ app/src/main/java/.../
   QuizActivity         the test
   ResultActivity       score
   HistoryActivity      saved results
-  Question             data model
+  com.example.multiplechoicetest.Question             data model
   QuestionBank         loads the questions
   QuizEngine           quiz logic, no Android imports
   ResultsDb            saving / loading results
