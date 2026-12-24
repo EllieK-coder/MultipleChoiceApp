@@ -3,4 +3,6 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="timer_warning">#C62828</color>
+    <color name="answer_right">#2E7D32</color>
+    <color name="answer_wrong">#C62828</color>
 </resources>

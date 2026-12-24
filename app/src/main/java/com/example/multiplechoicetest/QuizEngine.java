@@ -65,4 +65,15 @@ public class QuizEngine {
         }
         return score;
     }
+
+    // Every question of the test with its answer. Unanswered ones have no chosen answer.
+    // An ArrayList and not just a List, because an Intent needs a Serializable type
+    public ArrayList<ReviewItem> getReview() {
+        ArrayList<ReviewItem> review = new ArrayList<>();
+        for (int i = 0; i < questions.size(); i++) {
+            String chosen = i < chosenAnswers.size() ? chosenAnswers.get(i) : null;
+            review.add(new ReviewItem(questions.get(i), chosen));
+        }
+        return review;
+    }
 }

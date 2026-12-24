@@ -241,6 +241,7 @@ public class QuizActivity extends AppCompatActivity {
         intent.putExtra(ResultActivity.EXTRA_SCORE, engine.getScore());
         intent.putExtra(ResultActivity.EXTRA_TOTAL, engine.getTotal());
         intent.putExtra(ResultActivity.EXTRA_DURATION, duration);
+        intent.putExtra(ResultActivity.EXTRA_REVIEW, engine.getReview());
         startActivity(intent);
         finish();
     }

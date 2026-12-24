@@ -39,4 +39,13 @@
     <string name="quit_message">Your answers will be lost and no result will be saved.</string>
     <string name="btn_quit">Quit</string>
     <string name="btn_continue">Continue</string>
+
+    <!-- Review screen -->
+    <string name="btn_review">Review answers</string>
+    <string name="review_title">Review</string>
+    <string name="review_question">%1$d. %2$s</string>
+    <string name="review_right">✓ Your answer: %1$s</string>
+    <string name="review_wrong">✗ Your answer: %1$s</string>
+    <string name="review_unanswered">✗ Not answered</string>
+    <string name="review_correct">Correct answer: %1$s</string>
 </resources>

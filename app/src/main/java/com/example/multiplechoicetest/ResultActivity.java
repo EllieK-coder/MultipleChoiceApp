@@ -18,6 +18,7 @@ public class ResultActivity extends AppCompatActivity {
     public static final String EXTRA_SCORE = "result_score";
     public static final String EXTRA_TOTAL = "result_total";
     public static final String EXTRA_DURATION = "result_duration";
+    public static final String EXTRA_REVIEW = "result_review";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +60,15 @@ public class ResultActivity extends AppCompatActivity {
         tvScore.setText(getString(R.string.result_score, score, total));
         tvPercent.setText(getString(R.string.result_percent, percent));
         tvTime.setText(getString(R.string.result_time, seconds / 60, seconds % 60));
+
+        // Passes the answers on to the review screen
+        Button btnReview = findViewById(R.id.btn_review);
+        btnReview.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ReviewActivity.class);
+            intent.putExtra(ReviewActivity.EXTRA_REVIEW,
+                    getIntent().getSerializableExtra(EXTRA_REVIEW));
+            startActivity(intent);
+        });
 
         // The form is right below this screen, so closing this one returns to it
         Button btnNewTest = findViewById(R.id.btn_new_test);
