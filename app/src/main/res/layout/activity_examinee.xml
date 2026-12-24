@@ -32,13 +32,15 @@
 
         <EditText
             android:id="@+id/et_name"
-            android:layout_width="match_parent"
+            android:layout_width="280dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:hint="@string/hint_name"
             android:importantForAutofill="no"
             android:inputType="textPersonName|textCapWords"
-            android:maxLines="1" />
+            android:maxLines="1"
+            android:minHeight="48dp"
+            android:textColorHint="?attr/colorOnSurfaceVariant" />
 
         <Button
             android:id="@+id/btn_start_test"

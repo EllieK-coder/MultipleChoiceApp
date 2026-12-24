@@ -64,6 +64,7 @@
 
         <Button
             android:id="@+id/btn_new_test"
+            style="@style/Widget.MultipleChoiceTest.Button.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -71,6 +72,7 @@
 
         <Button
             android:id="@+id/btn_history"
+            style="@style/Widget.MultipleChoiceTest.Button.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
