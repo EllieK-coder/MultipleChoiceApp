@@ -8,7 +8,7 @@ MSc Computer Science and Applications (Πληροφορική και Εφαρμ�
 **Author:** Elianna Kalodimou ([@EllieK-coder](https://github.com/EllieK-coder))
 
 ## Status
-🟡 **Stage 4: Robustness and content**, in progress. All the assignment's requirements are covered. Milestones 12–14 done (rotation, quit confirmation, question bank), milestone 15 (testing) next. See [ROADMAP.md](../../../Downloads/ROADMAP.md).
+🟡 **Stage 5: Extras and submission**, starting. Stages 1–4 done: all requirements covered and tested. See [ROADMAP.md](ROADMAP.md).
 
 ## Requirements checklist
 - [x] Opens on an activity showing the developer's student details
@@ -76,3 +76,4 @@ _Coming at the end._
 - **Rotation:** keeping data in a `ViewModel`, because the activity is destroyed and rebuilt
 - **Quit confirmation:** handling Back with `OnBackPressedCallback`, `AlertDialog`
 - **Manifest:** every new screen has to be registered, or the app compiles but crashes when opening it
+- **Testing:** unit tests for the rules, a manual checklist for the screens (rotation, double taps, empty input, time running out)

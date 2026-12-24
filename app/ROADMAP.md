@@ -168,22 +168,24 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 **I learned:** splitting a class by topic, testing data for mistakes, how pixels affect memory
 
-### 15. Testing pass 🟡 current
-- [ ] Intro, form and result screens scroll in landscape (`ScrollView` + `fillViewport`)
-- [ ] Double-tapping Start test opens only one quiz (`singleTop`)
-- [ ] Empty name and spaces-only name on the form
-- [ ] Very long name on the result and history screens
-- [ ] Time runs out on the last question: one result, one history entry
-- [ ] Double-tapping Next / Finish fast
-- [ ] Rotation on **every** screen
-- [ ] Close the app, reopen, check the history
-- [ ] All JUnit tests pass
+### 15. Testing pass ✅
+- [x] Intro, form and result screens scroll in landscape (`ScrollView` + `fillViewport`)
+- [x] Double-tapping Start test opens only one quiz (`singleTop`)
+- [x] Empty name and spaces-only name on the form
+- [x] Very long name on the result and history screens
+- [x] Time runs out on the last question: one result, one history entry
+- [x] Double-tapping Next / Finish fast
+- [x] Rotation on **every** screen
+- [x] Close the app, reopen, check the history
+- [x] All JUnit tests pass
+
+**I learned:** `ScrollView` + `fillViewport`, `launchMode="singleTop"`, testing the awkward cases and not only the normal ones
 
 ---
 
 ## Stage 5: Grade extras + submission (Session 5, ~4h)
 
-### 16. Review wrong answers ⬜
+### 16. Review wrong answers 🟡 current
 - [ ] From the result screen: a list of each question with your answer vs the correct one
 - [ ] Wrong answers highlighted
 
