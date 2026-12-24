@@ -34,6 +34,21 @@
         android:textStyle="bold"
         tools:text="4/5" />
 
+    <TextView
+        android:id="@+id/tv_result_percent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        tools:text="80%" />
+
+    <TextView
+        android:id="@+id/tv_result_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textSize="16sp"
+        tools:text="Time: 01:12" />
+
     <Button
         android:id="@+id/btn_new_test"
         android:layout_width="wrap_content"

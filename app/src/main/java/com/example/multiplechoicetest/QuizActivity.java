@@ -44,6 +44,7 @@ public class QuizActivity extends AppCompatActivity {
 
     private QuizEngine engine;
     private CountDownTimer timer;
+    private long startTime;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,6 +84,7 @@ public class QuizActivity extends AppCompatActivity {
 
         engine = new QuizEngine(QuestionBank.getAll(), QUESTIONS_PER_TEST);
         showCurrentQuestion();
+        startTime = System.currentTimeMillis();
         startTimer();
     }
 
@@ -180,11 +182,15 @@ public class QuizActivity extends AppCompatActivity {
         }
         timer.cancel();
 
+        // The timer can fire slightly late, so never report more than the limit
+        long duration = Math.min(System.currentTimeMillis() - startTime, TEST_DURATION_MS);
+
         Intent intent = new Intent(this, ResultActivity.class);
         intent.putExtra(ResultActivity.EXTRA_NAME,
                 getIntent().getStringExtra(EXTRA_EXAMINEE_NAME));
         intent.putExtra(ResultActivity.EXTRA_SCORE, engine.getScore());
         intent.putExtra(ResultActivity.EXTRA_TOTAL, engine.getTotal());
+        intent.putExtra(ResultActivity.EXTRA_DURATION, duration);
         startActivity(intent);
         finish();
     }

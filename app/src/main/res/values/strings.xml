@@ -26,4 +26,6 @@
     <string name="result_title">Test finished</string>
     <string name="result_score">%1$d/%2$d</string>
     <string name="btn_new_test">New test</string>
+    <string name="result_percent">%1$d%%</string>
+    <string name="result_time">Time: %1$02d:%2$02d</string>
 </resources>

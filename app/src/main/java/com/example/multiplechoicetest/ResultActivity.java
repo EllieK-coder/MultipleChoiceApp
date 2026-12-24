@@ -16,6 +16,7 @@ public class ResultActivity extends AppCompatActivity {
     public static final String EXTRA_NAME = "result_name";
     public static final String EXTRA_SCORE = "result_score";
     public static final String EXTRA_TOTAL = "result_total";
+    public static final String EXTRA_DURATION = "result_duration";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,11 +44,20 @@ public class ResultActivity extends AppCompatActivity {
         String name = getIntent().getStringExtra(EXTRA_NAME);
         int score = getIntent().getIntExtra(EXTRA_SCORE, 0);
         int total = getIntent().getIntExtra(EXTRA_TOTAL, 0);
+        long seconds = getIntent().getLongExtra(EXTRA_DURATION, 0) / 1000;
+
+        // 100f makes this a decimal division; with whole numbers 4/5 would give 0
+        int percent = Math.round(100f * score / total);
 
         TextView tvName = findViewById(R.id.tv_result_name);
         TextView tvScore = findViewById(R.id.tv_result_score);
+        TextView tvPercent = findViewById(R.id.tv_result_percent);
+        TextView tvTime = findViewById(R.id.tv_result_time);
+
         tvName.setText(name);
         tvScore.setText(getString(R.string.result_score, score, total));
+        tvPercent.setText(getString(R.string.result_percent, percent));
+        tvTime.setText(getString(R.string.result_time, seconds / 60, seconds % 60));
 
         // The form is right below this screen, so closing this one returns to it
         Button btnNewTest = findViewById(R.id.btn_new_test);
