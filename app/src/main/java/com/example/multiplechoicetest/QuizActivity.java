@@ -16,21 +16,12 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import androidx.lifecycle.ViewModelProvider;
 
 public class QuizActivity extends AppCompatActivity {
 
     // Key for the examinee's name in the Intent (used by ExamineeActivity too)
     public static final String EXTRA_EXAMINEE_NAME = "examinee_name";
-
-    // How many questions each test has (raise it when the bank grows)
-    private static final int QUESTIONS_PER_TEST = 5;
-
-    // Time limit for the whole test, in milliseconds (2 minutes)
-    private static final long TEST_DURATION_MS = 2 * 60 * 1000;
 
     // The timer turns red when this many seconds are left
     private static final long WARNING_SECONDS = 30;
@@ -42,9 +33,9 @@ public class QuizActivity extends AppCompatActivity {
     private RadioGroup rgAnswers;
     private Button btnNext;
 
+    private QuizViewModel viewModel;
     private QuizEngine engine;
     private CountDownTimer timer;
-    private long startTime;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,27 +67,36 @@ public class QuizActivity extends AppCompatActivity {
         rgAnswers = findViewById(R.id.rg_answers);
         btnNext = findViewById(R.id.btn_next);
 
-        // Next only works while an answer is selected (-1 means nothing is)
-        rgAnswers.setOnCheckedChangeListener((group, checkedId) ->
-                btnNext.setEnabled(checkedId != -1));
+        // First time: creates a new test. After rotation: returns the same one
+        viewModel = new ViewModelProvider(this).get(QuizViewModel.class);
+        engine = viewModel.getEngine();
 
+        rgAnswers.setOnCheckedChangeListener((group, checkedId) -> onAnswerChanged(checkedId));
         btnNext.setOnClickListener(v -> submitSelectedAnswer());
 
-        engine = new QuizEngine(QuestionBank.getAll(), QUESTIONS_PER_TEST);
         showCurrentQuestion();
-        startTime = System.currentTimeMillis();
-        startTimer();
     }
 
-    // Stops the timer if the user leaves the quiz, so it can't fire later
+    // The screen became visible: count down whatever time is left
     @Override
-    protected void onDestroy() {
-        timer.cancel();
-        super.onDestroy();
+    protected void onStart() {
+        super.onStart();
+        if (viewModel.getTimeLeft() <= 0) {
+            finishTest();
+        } else {
+            startTimer();
+        }
+    }
+
+    // The screen is no longer visible (rotation, Home, Back): stop updating it
+    @Override
+    protected void onStop() {
+        stopTimer();
+        super.onStop();
     }
 
     private void startTimer() {
-        timer = new CountDownTimer(TEST_DURATION_MS, 1000) {
+        timer = new CountDownTimer(viewModel.getTimeLeft(), 1000) {
             @Override
             public void onTick(long millisLeft) {
                 showTimeLeft(millisLeft);
@@ -108,6 +108,13 @@ public class QuizActivity extends AppCompatActivity {
             }
         };
         timer.start();
+    }
+
+    private void stopTimer() {
+        if (timer != null) {
+            timer.cancel();
+            timer = null;
+        }
     }
 
     private void showTimeLeft(long millisLeft) {
@@ -122,6 +129,10 @@ public class QuizActivity extends AppCompatActivity {
 
     // Asks the engine where we are and puts that question on screen
     private void showCurrentQuestion() {
+        // Nothing to show if the test already ended
+        if (engine.isFinished()) {
+            return;
+        }
         Question question = engine.getCurrentQuestion();
 
         tvCounter.setText(getString(R.string.question_counter,
@@ -135,37 +146,47 @@ public class QuizActivity extends AppCompatActivity {
             ivQuestion.setVisibility(View.GONE);
         }
 
-        showAnswers(question);
+        showAnswers();
         btnNext.setText(engine.isLastQuestion() ? R.string.btn_finish : R.string.btn_next);
     }
 
     // Builds one RadioButton per answer, however many there are
-    private void showAnswers(Question question) {
+    private void showAnswers() {
         rgAnswers.clearCheck();
         rgAnswers.removeAllViews();
 
-        // Shuffle a copy: the question's own list can't be modified
-        List<String> answers = new ArrayList<>(question.getAnswers());
-        Collections.shuffle(answers);
-
-        for (String answer : answers) {
+        for (String answer : viewModel.getAnswers()) {
             RadioButton button = new RadioButton(this);
             button.setId(View.generateViewId());
             button.setText(answer);
             button.setTextSize(18);
+            button.setSaveEnabled(false); // the ViewModel remembers the selection
             rgAnswers.addView(button, new RadioGroup.LayoutParams(
                     RadioGroup.LayoutParams.MATCH_PARENT,
                     RadioGroup.LayoutParams.WRAP_CONTENT));
+
+            // After rotation, select the answer that was selected before
+            if (answer.equals(viewModel.getSelectedAnswer())) {
+                rgAnswers.check(button.getId());
+            }
+        }
+    }
+
+    // Next only works while an answer is selected (-1 means nothing is)
+    private void onAnswerChanged(int checkedId) {
+        btnNext.setEnabled(checkedId != -1);
+        if (checkedId != -1) {
+            RadioButton selected = rgAnswers.findViewById(checkedId);
+            viewModel.setSelectedAnswer(selected.getText().toString());
         }
     }
 
     private void submitSelectedAnswer() {
-        RadioButton selected = findViewById(rgAnswers.getCheckedRadioButtonId());
-        if (selected == null) {
+        if (engine.isFinished() || viewModel.getSelectedAnswer() == null) {
             return;
         }
 
-        engine.submitAnswer(selected.getText().toString());
+        viewModel.submitSelectedAnswer();
 
         if (engine.isFinished()) {
             finishTest();
@@ -174,20 +195,20 @@ public class QuizActivity extends AppCompatActivity {
         }
     }
 
-    // Called by the Finish button or by the timer. Saves the result, then shows it
+    // Called by the Finish button or when time runs out. Saves the result, then shows it
     private void finishTest() {
         // The test can end twice (Finish tapped as time runs out): only count the first
         if (isFinishing()) {
             return;
         }
-        timer.cancel();
+        stopTimer();
 
-        // The timer can fire slightly late, so never report more than the limit
-        long duration = Math.min(System.currentTimeMillis() - startTime, TEST_DURATION_MS);
         String name = getIntent().getStringExtra(EXTRA_EXAMINEE_NAME);
+        long duration = viewModel.getTimeUsed();
 
         ResultsDb db = new ResultsDb(this);
-        db.save(new TestResult(name, startTime, engine.getScore(), engine.getTotal(), duration));
+        db.save(new TestResult(name, viewModel.getTestTime(),
+                engine.getScore(), engine.getTotal(), duration));
         db.close();
 
         Intent intent = new Intent(this, ResultActivity.class);
