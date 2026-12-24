@@ -23,127 +23,127 @@ public class QuestionBank {
 
     private static void addProgrammingQuestions(List<Question> questions) {
         questions.add(new Question(
-                "The Android operating system is based on the Linux kernel.",
-                Arrays.asList("True", "False"),
+                "Το λειτουργικό σύστημα Android βασίζεται στον πυρήνα του Linux.",
+                Arrays.asList("Σωστό", "Λάθος"),
                 0));
 
         questions.add(new Question(
-                "In Java, == always compares the text of two Strings.",
-                Arrays.asList("True", "False"),
+                "Στη Java, ο τελεστής == συγκρίνει πάντα το κείμενο δύο String.",
+                Arrays.asList("Σωστό", "Λάθος"),
                 1));
 
         questions.add(new Question(
-                "Which language is officially supported for Android development besides Java?",
+                "Ποια γλώσσα υποστηρίζεται επίσημα για ανάπτυξη εφαρμογών Android, εκτός από τη Java;",
                 Arrays.asList("Swift", "Kotlin", "Ruby"),
                 1));
 
         questions.add(new Question(
-                "Which of these keeps its data when the phone rotates?",
+                "Ποιο από τα παρακάτω διατηρεί τα δεδομένα του όταν περιστρέφεται η συσκευή;",
                 Arrays.asList("Activity", "ViewModel", "RadioButton"),
                 1));
 
         questions.add(new Question(
-                "Which method is called first when an Activity is created?",
+                "Ποια μέθοδος καλείται πρώτη όταν δημιουργείται ένα Activity;",
                 Arrays.asList("onStart()", "onResume()", "onCreate()", "onPause()"),
                 2));
 
         questions.add(new Question(
-                "Which file lists all the activities of an Android app?",
+                "Σε ποιο αρχείο δηλώνονται όλα τα activities μιας εφαρμογής Android;",
                 Arrays.asList("strings.xml", "themes.xml", "build.gradle.kts", "AndroidManifest.xml"),
                 3));
 
         questions.add(new Question(
-                "Which unit is recommended for text size in Android?",
+                "Ποια μονάδα συνιστάται για το μέγεθος του κειμένου στο Android;",
                 Arrays.asList("sp", "dp", "px", "mm"),
                 0));
 
         questions.add(new Question(
-                "What is the binary number 1010 in decimal?",
+                "Ποιος είναι ο δυαδικός αριθμός 1010 στο δεκαδικό σύστημα;",
                 Arrays.asList("5", "8", "10", "12"),
                 2));
 
         questions.add(new Question(
-                "Which SQL keyword sorts the results of a query?",
+                "Με ποια εντολή της SQL ταξινομούνται τα αποτελέσματα ενός ερωτήματος;",
                 Arrays.asList("GROUP BY", "WHERE", "HAVING", "ORDER BY", "JOIN"),
                 3));
     }
 
     private static void addGeneralQuestions(List<Question> questions) {
         questions.add(new Question(
-                "Venus is closer to the Sun than Mercury.",
-                Arrays.asList("True", "False"),
+                "Η Αφροδίτη είναι πιο κοντά στον Ήλιο από τον Ερμή.",
+                Arrays.asList("Σωστό", "Λάθος"),
                 1));
 
         questions.add(new Question(
-                "Which is the largest planet in our solar system?",
-                Arrays.asList("Saturn", "Jupiter", "Neptune"),
+                "Ποιος είναι ο μεγαλύτερος πλανήτης του ηλιακού μας συστήματος;",
+                Arrays.asList("Κρόνος", "Δίας", "Ποσειδώνας"),
                 1));
 
         questions.add(new Question(
-                "How many strings does a standard guitar have?",
+                "Πόσες χορδές έχει μια συνηθισμένη κιθάρα;",
                 Arrays.asList("4", "5", "6"),
                 2));
 
         questions.add(new Question(
-                "What is the chemical symbol for gold?",
+                "Ποιο είναι το χημικό σύμβολο του χρυσού;",
                 Arrays.asList("Au", "Ag", "Go", "Gd"),
                 0));
 
         questions.add(new Question(
-                "In which year did a person first walk on the Moon?",
+                "Ποια χρονιά περπάτησε για πρώτη φορά άνθρωπος στη Σελήνη;",
                 Arrays.asList("1959", "1965", "1969", "1972"),
                 2));
 
         questions.add(new Question(
-                "Which is the longest bone in the human body?",
-                Arrays.asList("Tibia", "Humerus", "Spine", "Femur"),
+                "Ποιο είναι το μακρύτερο οστό του ανθρώπινου σώματος;",
+                Arrays.asList("Κνήμη", "Βραχιόνιο", "Ωλένη", "Μηριαίο"),
                 3));
 
         questions.add(new Question(
-                "What is the capital of Australia?",
-                Arrays.asList("Sydney", "Melbourne", "Canberra", "Perth", "Brisbane"),
+                "Ποια είναι η πρωτεύουσα της Αυστραλίας;",
+                Arrays.asList("Σίδνεϊ", "Μελβούρνη", "Καμπέρα", "Περθ", "Μπρίσμπεϊν"),
                 2));
 
         questions.add(new Question(
-                "Which city hosted the first modern Olympic Games in 1896?",
-                Arrays.asList("Paris", "Athens", "London", "Rome", "Stockholm"),
+                "Ποια πόλη φιλοξένησε τους πρώτους σύγχρονους Ολυμπιακούς Αγώνες, το 1896;",
+                Arrays.asList("Παρίσι", "Αθήνα", "Λονδίνο", "Ρώμη", "Στοκχόλμη"),
                 1));
     }
 
     private static void addImageQuestions(List<Question> questions) {
         questions.add(new Question(
-                "In which museum is this painting displayed?",
-                Arrays.asList("Uffizi Gallery, Florence", "Louvre, Paris",
-                        "Prado Museum, Madrid", "National Gallery, London"),
+                "Σε ποιο μουσείο εκτίθεται αυτός ο πίνακας;",
+                Arrays.asList("Πινακοθήκη Ουφίτσι, Φλωρεντία", "Λούβρο, Παρίσι",
+                        "Μουσείο Πράδο, Μαδρίτη", "Εθνική Πινακοθήκη, Λονδίνο"),
                 1,
                 R.drawable.mona_lisa));
 
         questions.add(new Question(
-                "Which country does this flag belong to?",
-                Arrays.asList("Norway", "Finland", "Denmark", "Iceland", "Sweden"),
+                "Σε ποια χώρα ανήκει αυτή η σημαία;",
+                Arrays.asList("Νορβηγία", "Φινλανδία", "Δανία", "Ισλανδία", "Σουηδία"),
                 4,
                 R.drawable.flag_1));
 
         questions.add(new Question(
-                "Which Baltic country does this flag belong to?",
-                Arrays.asList("Estonia", "Latvia", "Lithuania"),
+                "Σε ποια χώρα της Βαλτικής ανήκει αυτή η σημαία;",
+                Arrays.asList("Εσθονία", "Λετονία", "Λιθουανία"),
                 0,
                 R.drawable.flag_2));
 
         questions.add(new Question(
-                "Which logic gate does this symbol represent?",
+                "Ποια λογική πύλη αναπαριστά αυτό το σύμβολο;",
                 Arrays.asList("AND", "OR", "XOR", "NAND"),
                 2,
                 R.drawable.logic_gate));
 
         questions.add(new Question(
-                "How long is the side marked with a question mark?",
+                "Πόσο είναι το μήκος της πλευράς με το ερωτηματικό;",
                 Arrays.asList("5", "6", "7"),
                 0,
                 R.drawable.triangle));
 
         questions.add(new Question(
-                "Which of these nodes is a leaf of the tree?",
+                "Ποιος από αυτούς τους κόμβους είναι φύλλο του δέντρου;",
                 Arrays.asList("A", "B", "D"),
                 2,
                 R.drawable.binary_tree));
