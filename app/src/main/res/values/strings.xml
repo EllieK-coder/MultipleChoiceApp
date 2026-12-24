@@ -28,4 +28,9 @@
     <string name="btn_new_test">New test</string>
     <string name="result_percent">%1$d%%</string>
     <string name="result_time">Time: %1$02d:%2$02d</string>
+
+    <!-- History screen -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No tests yet</string>
+    <string name="btn_history">History</string>
 </resources>

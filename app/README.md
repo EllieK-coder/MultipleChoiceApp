@@ -8,7 +8,7 @@ MSc Computer Science and Applications (Πληροφορική και Εφαρμ�
 **Author:** Elianna Kalodimou ([@EllieK-coder](https://github.com/EllieK-coder))
 
 ## Status
-🟡 **Stage 3: Timer and saving results**, starting. Stages 1–2 done: a full test runs from intro to score. See [ROADMAP.md](../../../Downloads/ROADMAP.md).
+🟡 **Stage 3: Timer and saving results**, starting. Stages 1–2 done: a full test runs from intro to score. See [ROADMAP.md](ROADMAP.md).
 
 ## Requirements checklist
 - [x] Opens on an activity showing the developer's student details

@@ -174,7 +174,7 @@ public class QuizActivity extends AppCompatActivity {
         }
     }
 
-    // Called by the Finish button or by the timer. Opens the result and closes the quiz
+    // Called by the Finish button or by the timer. Saves the result, then shows it
     private void finishTest() {
         // The test can end twice (Finish tapped as time runs out): only count the first
         if (isFinishing()) {
@@ -184,10 +184,14 @@ public class QuizActivity extends AppCompatActivity {
 
         // The timer can fire slightly late, so never report more than the limit
         long duration = Math.min(System.currentTimeMillis() - startTime, TEST_DURATION_MS);
+        String name = getIntent().getStringExtra(EXTRA_EXAMINEE_NAME);
+
+        ResultsDb db = new ResultsDb(this);
+        db.save(new TestResult(name, startTime, engine.getScore(), engine.getTotal(), duration));
+        db.close();
 
         Intent intent = new Intent(this, ResultActivity.class);
-        intent.putExtra(ResultActivity.EXTRA_NAME,
-                getIntent().getStringExtra(EXTRA_EXAMINEE_NAME));
+        intent.putExtra(ResultActivity.EXTRA_NAME, name);
         intent.putExtra(ResultActivity.EXTRA_SCORE, engine.getScore());
         intent.putExtra(ResultActivity.EXTRA_TOTAL, engine.getTotal());
         intent.putExtra(ResultActivity.EXTRA_DURATION, duration);

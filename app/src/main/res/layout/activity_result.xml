@@ -56,4 +56,11 @@
         android:layout_marginTop="32dp"
         android:text="@string/btn_new_test" />
 
+    <Button
+        android:id="@+id/btn_history"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/btn_history" />
+
 </LinearLayout>

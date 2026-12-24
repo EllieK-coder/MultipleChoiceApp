@@ -39,10 +39,11 @@ public class QuestionBank {
 
         // With an image
         questions.add(new Question(
-                "Who painted this?",
-                Arrays.asList("Vincent van Gogh", "Leonardo da Vinci", "Pablo Picasso", "Claude Monet"),
+                "In which museum is this painting displayed?",
+                Arrays.asList("Uffizi Gallery, Florence", "Louvre, Paris",
+                        "Prado Museum, Madrid", "National Gallery, London"),
                 1,
-                R.drawable.ic_launcher_background));
+                R.drawable.mona_lisa));
 
         return questions;
     }

@@ -1,5 +1,6 @@
 package com.example.multiplechoicetest;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -62,5 +63,9 @@ public class ResultActivity extends AppCompatActivity {
         // The form is right below this screen, so closing this one returns to it
         Button btnNewTest = findViewById(R.id.btn_new_test);
         btnNewTest.setOnClickListener(v -> finish());
+
+        Button btnHistory = findViewById(R.id.btn_history);
+        btnHistory.setOnClickListener(v ->
+                startActivity(new Intent(this, HistoryActivity.class)));
     }
 }

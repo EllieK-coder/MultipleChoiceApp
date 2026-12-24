@@ -62,7 +62,7 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 - [x] Bank kept in its own class (`QuestionBank`) so the storage can change later without touching the UI
 - [x] `QuestionTest`: 11 JUnit tests passing
 - [x] Bank loads in the app without crashing (quiz screen shows "Question 5/5")
-- [ ] Real painting added to `res/drawable/` (placeholder image for now)
+- [x] Real painting added to `res/drawable/`
 
 **I learned:** modelling data in a plain Java class, `List<>`, drawable resource ids (`R.drawable.x` is an `int`)
 
@@ -106,41 +106,41 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 ## Stage 3: Timer + saving results (Session 3, ~4h)
 
-### 8. Timer 🟡 current
-- [ ] `CountDownTimer` for the whole test, shown as `mm:ss`
-- [ ] When time runs out: the test ends automatically and goes to the results (unanswered = wrong)
-- [ ] Finishing early **cancels** the timer (otherwise it fires later and opens a second results screen)
-- [ ] Optional: the timer text turns red in the last 30 seconds
+### 8. Timer ✅
+- [x] `CountDownTimer` for the whole test, shown as `mm:ss`
+- [x] When time runs out: the test ends automatically and goes to the results (unanswered = wrong)
+- [x] Finishing early **cancels** the timer (otherwise it fires later and opens a second results screen)
+- [x] Optional: the timer text turns red in the last 30 seconds
 
-**I will learn:** `CountDownTimer` (`onTick` / `onFinish`), `cancel()`, formatting time with `String.format`
+**I learned:** `CountDownTimer` (`onTick` / `onFinish`), `cancel()`, formatting time with `String.format`
 
-### 9. Result screen ⬜
-- [ ] Shows name, score X/N, percentage, time taken
-- [ ] Buttons: New test · History
-- [ ] Back from here doesn't return to the finished quiz
+### 9. Result screen ✅
+- [x] Shows name, score X/N, percentage, time taken
+- [x] Buttons: New test · History
+- [x] Back from here doesn't return to the finished quiz
 
-**I will learn:** Activity back stack, `finish()`, Intent flags (look up `FLAG_ACTIVITY_CLEAR_TOP`)
+**I learned:** Activity back stack, `finish()`, decimal vs whole-number division, `System.currentTimeMillis()`
 
-### 10. Saving results ⬜
-- [ ] Table or storage with: name, test time (`long`), score, total questions
-- [ ] Result saved **once** when a test ends (watch out for saving twice when the timer and the Finish button both trigger it)
-- [ ] Helper class for saving and loading (e.g. `ResultsDb`), so Activities don't write SQL themselves
+### 10. Saving results ✅
+- [x] Table or storage with: name, test time (`long`), score, total questions
+- [x] Result saved **once** when a test ends (watch out for saving twice when the timer and the Finish button both trigger it)
+- [x] Helper class for saving and loading (e.g. `ResultsDb`), so Activities don't write SQL themselves
 
-**I will learn:** `SQLiteOpenHelper` (`onCreate`, `onUpgrade`), `ContentValues`, `Cursor`. Or Room, if that's what the course uses
+**I learned:** `SQLiteOpenHelper` (`onCreate`, `onUpgrade`), `ContentValues`, `Cursor`, saving once in the right activity
 
-### 11. History screen ⬜
-- [ ] List of past results, **newest first**
-- [ ] Date shown in a readable format (e.g. `12/12/2026 14:05`)
-- [ ] A message when there are no results yet
-- [ ] Results still there after closing and reopening the app
+### 11. History screen ✅
+- [x] List of past results, **newest first**
+- [x] Date shown in a readable format (e.g. `12/12/2026 14:05`)
+- [x] A message when there are no results yet
+- [x] Results still there after closing and reopening the app
 
-**I will learn:** `ListView` + `ArrayAdapter` (or `RecyclerView`), `SimpleDateFormat`, `ORDER BY`
+**I learned:** `ListView` + `ArrayAdapter`, reusing rows with `convertView`, `setEmptyView`, `SimpleDateFormat`, `ORDER BY`
 
 ---
 
 ## Stage 4: Robustness + content (Session 4, ~4h)
 
-### 12. Rotation + lifecycle ⬜
+### 12. Rotation + lifecycle 🟡 current
 - [ ] Rotating mid-test keeps: the same questions, the current index, the selected answer, the score, the remaining time
 - [ ] Questions are **not** re-randomised on rotation
 - [ ] The timer doesn't restart or duplicate on rotation

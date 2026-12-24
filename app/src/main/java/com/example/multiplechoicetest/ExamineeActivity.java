@@ -39,6 +39,7 @@ public class ExamineeActivity extends AppCompatActivity {
 
         EditText etName = findViewById(R.id.et_name);
         Button btnStartTest = findViewById(R.id.btn_start_test);
+        Button btnHistory = findViewById(R.id.btn_history);
 
         btnStartTest.setOnClickListener(v -> {
             String name = etName.getText().toString().trim();
@@ -48,10 +49,14 @@ public class ExamineeActivity extends AppCompatActivity {
                 return;
             }
 
-            Intent intent = new Intent(ExamineeActivity.this, QuizActivity.class);
+            Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra(QuizActivity.EXTRA_EXAMINEE_NAME, name);
             startActivity(intent);
-            // No finish(): "New test" should come back to this form later
+            // No finish(): "New test" comes back to this form
         });
+
+        // Opens the saved results. No name is needed for this
+        btnHistory.setOnClickListener(v ->
+                startActivity(new Intent(this, HistoryActivity.class)));
     }
 }
