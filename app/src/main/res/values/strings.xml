@@ -1,51 +1,53 @@
 <resources>
-    <string name="app_name">Multiple Choice Test</string>
+    <string name="app_name">Τεστ Πολλαπλής Επιλογής</string>
 
     <!-- Intro screen -->
-    <string name="university">University of West Attica</string>
-    <string name="programme">MSc Computer Science and Applications</string>
-    <string name="course">Mobile Device Technology and Programming</string>
-    <string name="intro_title">Multiple Choice Test</string>
-    <string name="student_name">Elianna Kalodimou</string>
-    <string name="student_id">Student ID: mscict25019</string>
-    <string name="btn_start">Start</string>
+    <string name="university">Πανεπιστήμιο Δυτικής Αττικής</string>
+    <string name="programme">Εργασία για το Μεταπτυχιακό «Πληροφορική και Εφαρμογές»</string>
+    <string name="course">Τεχνολογία και Προγραμματισμός Κινητών Συσκευών</string>
+    <string name="intro_title">Τεστ Πολλαπλής Επιλογής</string>
+    <string name="student_name">Ευαγγελία Άννα Καλοδήμου</string>
+    <string name="student_id">Αριθμός Μητρώου: mscict25019</string>
+    <string name="btn_start">Έναρξη</string>
+
     <!-- Examinee form -->
-    <string name="examinee_title">Examinee details</string>
-    <string name="examinee_subtitle">Enter your name to begin the test.</string>
-    <string name="hint_name">Full name</string>
-    <string name="btn_start_test">Start test</string>
-    <string name="error_name_required">Please enter your name</string>
+    <string name="examinee_title">Στοιχεία εξεταζόμενου</string>
+    <string name="examinee_subtitle">Συμπληρώστε το όνομά σας για να ξεκινήσει το τεστ.</string>
+    <string name="hint_name">Ονοματεπώνυμο</string>
+    <string name="btn_start_test">Έναρξη τεστ</string>
+    <string name="error_name_required">Παρακαλώ συμπληρώστε το όνομά σας</string>
+
     <!-- Quiz screen -->
-    <string name="question_counter">Question %1$d/%2$d</string>
-    <string name="question_image">Image for this question</string>
-    <string name="btn_next">Next</string>
-    <string name="btn_finish">Finish</string>
+    <string name="question_counter">Ερώτηση %1$d/%2$d</string>
+    <string name="question_image">Εικόνα της ερώτησης</string>
+    <string name="btn_next">Επόμενη</string>
+    <string name="btn_finish">Τέλος</string>
     <string name="timer_format">%1$02d:%2$02d</string>
 
+    <!-- Quit dialog -->
+    <string name="quit_title">Έξοδος από το τεστ;</string>
+    <string name="quit_message">Οι απαντήσεις σας θα χαθούν και δεν θα αποθηκευτεί αποτέλεσμα.</string>
+    <string name="btn_quit">Έξοδος</string>
+    <string name="btn_continue">Συνέχεια</string>
+
     <!-- Result screen -->
-    <string name="result_title">Test finished</string>
+    <string name="result_title">Τέλος του τεστ</string>
     <string name="result_score">%1$d/%2$d</string>
-    <string name="btn_new_test">New test</string>
     <string name="result_percent">%1$d%%</string>
-    <string name="result_time">Time: %1$02d:%2$02d</string>
+    <string name="result_time">Χρόνος: %1$02d:%2$02d</string>
+    <string name="btn_new_test">Νέο τεστ</string>
 
     <!-- History screen -->
-    <string name="history_title">History</string>
-    <string name="history_empty">No tests yet</string>
-    <string name="btn_history">History</string>
-
-    <!-- Quit dialog -->
-    <string name="quit_title">Quit the test?</string>
-    <string name="quit_message">Your answers will be lost and no result will be saved.</string>
-    <string name="btn_quit">Quit</string>
-    <string name="btn_continue">Continue</string>
+    <string name="history_title">Ιστορικό</string>
+    <string name="history_empty">Δεν υπάρχουν ακόμα τεστ</string>
+    <string name="btn_history">Ιστορικό</string>
 
     <!-- Review screen -->
-    <string name="btn_review">Review answers</string>
-    <string name="review_title">Review</string>
+    <string name="btn_review">Προβολή απαντήσεων</string>
+    <string name="review_title">Απαντήσεις</string>
     <string name="review_question">%1$d. %2$s</string>
-    <string name="review_right">✓ Your answer: %1$s</string>
-    <string name="review_wrong">✗ Your answer: %1$s</string>
-    <string name="review_unanswered">✗ Not answered</string>
-    <string name="review_correct">Correct answer: %1$s</string>
+    <string name="review_right">✓ Η απάντησή σας: %1$s</string>
+    <string name="review_wrong">✗ Η απάντησή σας: %1$s</string>
+    <string name="review_unanswered">✗ Δεν απαντήθηκε</string>
+    <string name="review_correct">Σωστή απάντηση: %1$s</string>
 </resources>
