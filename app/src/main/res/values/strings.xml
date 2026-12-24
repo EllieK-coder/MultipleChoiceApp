@@ -20,4 +20,9 @@
     <string name="question_image">Image for this question</string>
     <string name="btn_next">Next</string>
     <string name="btn_finish">Finish</string>
+
+    <!-- Result screen -->
+    <string name="result_title">Test finished</string>
+    <string name="result_score">%1$d/%2$d</string>
+    <string name="btn_new_test">New test</string>
 </resources>

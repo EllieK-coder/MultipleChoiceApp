@@ -1,5 +1,6 @@
 package com.example.multiplechoicetest;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -7,7 +8,6 @@ import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -128,10 +128,14 @@ public class QuizActivity extends AppCompatActivity {
         }
     }
 
-    // TEMPORARY: milestone 7 opens the result screen here
+    // Opens the result screen and closes the quiz, so Back can't reopen it
     private void finishTest() {
-        Toast.makeText(this, "Score: " + engine.getScore() + "/" + engine.getTotal(),
-                Toast.LENGTH_LONG).show();
+        Intent intent = new Intent(this, ResultActivity.class);
+        intent.putExtra(ResultActivity.EXTRA_NAME,
+                getIntent().getStringExtra(EXTRA_EXAMINEE_NAME));
+        intent.putExtra(ResultActivity.EXTRA_SCORE, engine.getScore());
+        intent.putExtra(ResultActivity.EXTRA_TOTAL, engine.getTotal());
+        startActivity(intent);
         finish();
     }
 }
