@@ -8,10 +8,11 @@
     android:padding="24dp"
     tools:context=".QuizActivity">
 
-    <!-- Top bar: counter on the left, timer on the right -->
+    <!-- Top bar: counter on the left, timer and Quit on the right -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
@@ -29,6 +30,14 @@
             android:textSize="16sp"
             android:textStyle="bold"
             tools:text="04:32" />
+
+        <Button
+            android:id="@+id/btn_quit_test"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/btn_quit" />
     </LinearLayout>
 
     <!-- Middle: scrolls if the question is long -->
@@ -60,7 +69,7 @@
                 android:textStyle="bold"
                 tools:text="Who painted this?" />
 
-            <!-- Empty on purpose: filled from Java in milestone 6 -->
+            <!-- Empty on purpose: QuizActivity adds the answers -->
             <RadioGroup
                 android:id="@+id/rg_answers"
                 android:layout_width="match_parent"

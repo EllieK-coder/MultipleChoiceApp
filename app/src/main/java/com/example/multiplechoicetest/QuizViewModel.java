@@ -11,11 +11,11 @@ import java.util.List;
 // Holds the running test. Survives rotation, unlike QuizActivity
 public class QuizViewModel extends ViewModel {
 
-    // How many questions each test has (raise it when the bank grows)
-    private static final int QUESTIONS_PER_TEST = 5;
+    // How many questions each test has (can't be more than the bank holds)
+    private static final int QUESTIONS_PER_TEST = 10;
 
-    // Time limit for the whole test, in milliseconds (2 minutes)
-    private static final long TEST_DURATION_MS = 2 * 60 * 1000;
+    // Time limit for the whole test, in milliseconds (5 minutes)
+    private static final long TEST_DURATION_MS = 5 * 60 * 1000;
 
     private final QuizEngine engine =
             new QuizEngine(QuestionBank.getAll(), QUESTIONS_PER_TEST);

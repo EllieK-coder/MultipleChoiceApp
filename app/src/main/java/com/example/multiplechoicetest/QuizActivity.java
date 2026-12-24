@@ -11,6 +11,8 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -36,6 +38,7 @@ public class QuizActivity extends AppCompatActivity {
     private QuizViewModel viewModel;
     private QuizEngine engine;
     private CountDownTimer timer;
+    private AlertDialog quitDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +76,15 @@ public class QuizActivity extends AppCompatActivity {
 
         rgAnswers.setOnCheckedChangeListener((group, checkedId) -> onAnswerChanged(checkedId));
         btnNext.setOnClickListener(v -> submitSelectedAnswer());
+        findViewById(R.id.btn_quit_test).setOnClickListener(v -> askToQuit());
+
+        // The phone's Back asks first too, instead of leaving straight away
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                askToQuit();
+            }
+        });
 
         showCurrentQuestion();
     }
@@ -88,11 +100,24 @@ public class QuizActivity extends AppCompatActivity {
         }
     }
 
-    // The screen is no longer visible (rotation, Home, Back): stop updating it
+    // The screen is no longer visible (rotation, Home, end of test): stop updating it
     @Override
     protected void onStop() {
         stopTimer();
+        if (quitDialog != null) {
+            quitDialog.dismiss();
+            quitDialog = null;
+        }
         super.onStop();
+    }
+
+    private void askToQuit() {
+        quitDialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.quit_title)
+                .setMessage(R.string.quit_message)
+                .setPositiveButton(R.string.btn_quit, (dialog, which) -> finish())
+                .setNegativeButton(R.string.btn_continue, null)
+                .show();
     }
 
     private void startTimer() {

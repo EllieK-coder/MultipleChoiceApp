@@ -33,4 +33,10 @@
     <string name="history_title">History</string>
     <string name="history_empty">No tests yet</string>
     <string name="btn_history">History</string>
+
+    <!-- Quit dialog -->
+    <string name="quit_title">Quit the test?</string>
+    <string name="quit_message">Your answers will be lost and no result will be saved.</string>
+    <string name="btn_quit">Quit</string>
+    <string name="btn_continue">Continue</string>
 </resources>
