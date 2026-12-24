@@ -16,7 +16,7 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 | Where the question bank lives | Hard-coded Java list · JSON file in `assets/` · pre-filled SQLite | Start with a **Java list** and move to **JSON in `assets/`** once the quiz works |
 | Where results are saved | `SharedPreferences` · `SQLiteOpenHelper` · Room | Whichever one the course taught. If it taught none, use **`SQLiteOpenHelper`** |
 | Timer type | One timer for the whole test · a timer per question | **Whole test** (simpler, and it matches "περιορισμένο χρόνο") |
-| com.example.multiplechoicetest.Question per test / time limit | e.g. 10 questions / 5 min | Store both as **constants** in one place so they're easy to change |
+| Questions per test / time limit | e.g. 10 questions / 5 min | Store both as **constants** in one place so they're easy to change |
 | Can the user skip a question? | Yes (counts as wrong) · No (Next disabled until an answer is picked) | **No** for v1 |
 | Shuffle the answers too? | Yes · No | **Yes**, but only once correctness is tracked by the answer itself, not by its position |
 | "Time of the test" | Start time · end time | **Start time**, stored as a `long` (millis) |
@@ -25,35 +25,44 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 ## Stage 1: Foundation (Session 1, ~4h)
 
-### 0. Project setup 🟡 current
+### 0. Project setup ✅
 - [x] New project: Empty Views Activity, **Java**, sensible min SDK
 - [x] Runs on the emulator or your phone
-- [ ] GitHub repo created, `.gitignore` checked, `.gitattributes` copied over from the calculator
-- [ ] `README.md` + `ROADMAP.md` in the **project root** (not in `app/`)
-- [ ] First commit
+- [x] GitHub repo created, `.gitignore` checked, `.gitattributes` copied over from the calculator
+- [x] `README.md` + `ROADMAP.md` in the **project root** (not in `app/`)
+- [x] First commit + push
 
-**I will learn:** nothing new, since this is a repeat of the calculator setup. Aim to finish it in under 30 minutes.
+**I learned:** creating a repo straight from Android Studio, and starting with an empty remote so the first push isn't rejected.
 
-### 1. Student info activity ⬜
-- [ ] `IntroActivity` set as the launcher in `AndroidManifest.xml`
-- [ ] Shows university, programme, course, name, student ID
-- [ ] All text in `strings.xml`
-- [ ] Start button opens the next screen. Pressing Back from there doesn't return here
+### 1. Student info activity ✅
+- [x] `IntroActivity` set as the launcher in `AndroidManifest.xml`
+- [x] Shows university, programme, course, name, student ID
+- [x] All text in `strings.xml`
+- [x] Start button opens the next screen. Pressing Back from there doesn't return here
+- [x] Insets add to the 24dp padding instead of replacing it
 
-**I will learn:** nothing new, it's reused from the calculator. You can copy the layout and adapt it.
+**I learned:** reading a view's padding before the insets listener, why lambdas need `final` (or effectively final) locals, `IntroActivity.this` vs `this`
 
-### 2. Examinee form ⬜
-- [ ] `ExamineeActivity`: `EditText` for the examinee's name (plus any other details you want, like an ID)
-- [ ] Start Test button
-- [ ] Name passed on to the quiz with an **Intent extra**
+### 2. Examinee form ✅
+- [x] `MainActivity` renamed to `QuizActivity` (Shift+F6), layout renamed to `activity_quiz.xml`
+- [x] `ExamineeActivity`: `EditText` for the examinee's name
+- [x] Start Test button
+- [x] Empty or spaces-only name blocked with `setError()`
+- [x] Name passed on to the quiz with an **Intent extra**, key stored as a constant (`QuizActivity.EXTRA_EXAMINEE_NAME`)
+- [x] Flow: Intro → Form → Quiz, Back from the quiz returns to the form
 
-**I will learn:** `EditText`, reading input with `getText()`, `putExtra` / `getStringExtra`
+**I learned:** `EditText`, `inputType` flags, `getText().toString().trim()`, `setError()` + `getString()`, guard clauses with `return`, `putExtra` / `getStringExtra`, `public static final` constants, effectively final variables in lambdas, `Toast`
 
-### 3. com.example.multiplechoicetest.Question model + small bank ⬜
-- [ ] `com.example.multiplechoicetest.Question` class: text, list of answers, which answer is correct, optional image
-- [ ] Image stored as a drawable resource id, with a value that means "no image"
-- [ ] 4–5 test questions: different answer counts (2, 3, 4, 5), at least one with an image
-- [ ] Bank kept in its own class (e.g. `QuestionBank`) so the storage can change later without touching the UI
+### 3. Question model + small bank ✅
+- [x] `Question` class: text, list of answers, which answer is correct, optional image
+- [x] Image stored as a drawable resource id, with a value that means "no image" (`NO_IMAGE = 0`)
+- [x] Constructor rejects fewer than 2 answers or an out-of-range correct index
+- [x] Answers copied and made unmodifiable, `isCorrect()` checks by text so answers can be shuffled later
+- [x] 5 test questions: 2, 3, 4 and 5 answers, one with an image
+- [x] Bank kept in its own class (`QuestionBank`) so the storage can change later without touching the UI
+- [x] `QuestionTest`: 11 JUnit tests passing
+- [x] Bank loads in the app without crashing (quiz screen shows "Question 5/5")
+- [ ] Real painting added to `res/drawable/` (placeholder image for now)
 
 **I will learn:** modelling data in a plain Java class, `List<>`, drawable resource ids (`R.drawable.x` is an `int`)
 
@@ -61,17 +70,17 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 ## Stage 2: The quiz itself (Session 2, ~4h)
 
-### 4. Quiz screen layout ⬜
-- [ ] Top bar: "com.example.multiplechoicetest.Question 3/10" and the timer text
-- [ ] `ImageView` (hidden when the question has no image)
-- [ ] com.example.multiplechoicetest.Question `TextView`
-- [ ] An **empty** `RadioGroup` (answers get added from code)
-- [ ] Next / Finish button
-- [ ] Wrapped in a `ScrollView` so long questions + images fit on small screens
+### 4. Quiz screen layout ✅
+- [x] Top bar: "Question 3/10" and the timer text
+- [x] `ImageView` (hidden when the question has no image)
+- [x] Question `TextView`
+- [x] An **empty** `RadioGroup` (answers get added from code)
+- [x] Next / Finish button
+- [x] Wrapped in a `ScrollView` so long questions + images fit on small screens
 
-**I will learn:** `ImageView`, `View.VISIBLE` vs `View.GONE`, `RadioGroup`, `ScrollView`
+**I learned:** `layout_weight` for a flexible middle zone, `tools:text`, string placeholders (`%1$d`), `ImageView`, `View.VISIBLE` vs `View.GONE`, `RadioGroup`, `ScrollView`
 
-### 5. Quiz engine (plain Java, like `CalculatorEngine`) ⬜
+### 5. Quiz engine (plain Java, like `CalculatorEngine`) 🟡 current
 - [ ] `QuizEngine` class with **no Android imports**
 - [ ] Picks N random questions from the bank (no duplicates, N ≤ bank size)
 - [ ] Keeps track of the current index, the chosen answers and the score
@@ -133,7 +142,7 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 ### 12. Rotation + lifecycle ⬜
 - [ ] Rotating mid-test keeps: the same questions, the current index, the selected answer, the score, the remaining time
-- [ ] com.example.multiplechoicetest.Question are **not** re-randomised on rotation
+- [ ] Questions are **not** re-randomised on rotation
 - [ ] The timer doesn't restart or duplicate on rotation
 - [ ] Decide what happens when the app goes to the background (a real exam clock keeps running)
 

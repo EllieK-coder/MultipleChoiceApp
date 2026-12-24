@@ -11,16 +11,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import java.util.List;
-
 public class QuizActivity extends AppCompatActivity {
 
     // Key for the examinee's name in the Intent (used by ExamineeActivity too)
     public static final String EXTRA_EXAMINEE_NAME = "examinee_name";
 
+    // How many questions each test has (raise it when the bank grows)
+    private static final int QUESTIONS_PER_TEST = 5;
+
     private TextView tvCounter;
     private TextView tvQuestion;
     private ImageView ivQuestion;
+
+    private QuizEngine engine;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,14 +52,16 @@ public class QuizActivity extends AppCompatActivity {
         tvQuestion = findViewById(R.id.tv_question);
         ivQuestion = findViewById(R.id.iv_question);
 
-        // TEMPORARY: show one fixed question. QuizEngine takes over in milestone 5.
-        List<Question> questions = QuestionBank.getAll();
-        int index = 4;
-        showQuestion(questions.get(index), index + 1, questions.size());
+        engine = new QuizEngine(QuestionBank.getAll(), QUESTIONS_PER_TEST);
+        showCurrentQuestion();
     }
 
-    private void showQuestion(Question question, int number, int total) {
-        tvCounter.setText(getString(R.string.question_counter, number, total));
+    // Asks the engine where we are and puts that question on screen
+    private void showCurrentQuestion() {
+        Question question = engine.getCurrentQuestion();
+
+        tvCounter.setText(getString(R.string.question_counter,
+                engine.getCurrentNumber(), engine.getTotal()));
         tvQuestion.setText(question.getText());
 
         if (question.hasImage()) {
