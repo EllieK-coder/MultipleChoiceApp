@@ -8,30 +8,30 @@ MSc Computer Science and Applications (Πληροφορική και Εφαρμ�
 **Author:** Elianna Kalodimou ([@EllieK-coder](https://github.com/EllieK-coder))
 
 ## Status
-🟡 **Stage 3: Timer and saving results**, starting. Stages 1–2 done: a full test runs from intro to score. See [ROADMAP.md](ROADMAP.md).
+🟡 **Stage 4: Robustness and content**, in progress. All the assignment's requirements are covered. Milestones 12–14 done (rotation, quit confirmation, question bank), milestone 15 (testing) next. See [ROADMAP.md](../../../Downloads/ROADMAP.md).
 
 ## Requirements checklist
 - [x] Opens on an activity showing the developer's student details
-- [ ] Asks for and records the examinee's details _(asks ✅, saving comes in milestone 10)_
+- [x] Asks for and records the examinee's details
 - [x] A fixed number of questions, picked at random from a question bank
 - [x] Questions can have different numbers of answers, with exactly one correct answer each
 - [x] Questions can include a related image
-- [ ] The test runs on a time limit
+- [x] The test runs on a time limit
 - [x] The result is shown at the end of the test
-- [ ] Saves and loads the examinee's name, the time of the test and the result
+- [x] Saves and loads the examinee's name, the time of the test and the result
 
 ## Extra features
 - [ ] Review of wrong answers
 - [x] Form validation (empty name)
-- [ ] Quit confirmation during the test
-- [ ] Test survives screen rotation
+- [x] Quit confirmation during the test
+- [x] Test survives screen rotation
 
 ## Tech
 - Java, Android Studio
-- Storage: _TBD (SQLiteOpenHelper / Room)_
+- Storage: SQLite, through `SQLiteOpenHelper`
 - JUnit for the quiz logic
 
-## Project structure (planned)
+## Project structure
 ```
 app/src/main/java/.../
   IntroActivity        student details (launcher)
@@ -41,14 +41,21 @@ app/src/main/java/.../
   HistoryActivity      saved results
   Question             data model
   QuestionBank         loads the questions
+  QuizViewModel        holds the running test, survives rotation
   QuizEngine           quiz logic, no Android imports
-  ResultsDb            saving / loading results
+  TestResult           one saved result
+  ResultsDb            saving / loading results (SQLite)
+  ResultAdapter        turns results into list rows
 app/src/main/res/
   drawable/            question images
   layout/              one layout per activity
   values/              strings, colors, themes
-app/src/test/          JUnit tests for QuizEngine
+app/src/test/          JUnit tests for Question, QuizEngine and QuestionBank
 ```
+
+## Image sources
+- `mona_lisa.jpg`: Leonardo da Vinci, public domain (C2RMF photo, resized)
+- `flag_1`, `flag_2`, `logic_gate`, `triangle`, `binary_tree`: drawn for this project
 
 ## Screenshots
 _Coming at the end._
@@ -62,3 +69,10 @@ _Coming at the end._
 - **Quiz engine:** `Collections.shuffle` + `subList` for random questions without duplicates, calculating the score from the answers, testing logic without an emulator
 - **Runtime answers:** creating `RadioButton`s from Java, clearing a `RadioGroup` between questions, shuffling answers safely
 - **Result screen:** passing several values with Intent extras, using the back stack for "New test"
+- **Timer:** `CountDownTimer`, cancelling it when the test ends or the screen closes, one method for every way a test can end
+- **Saving results:** `SQLiteOpenHelper`, `ContentValues`, `Cursor`, storing dates as numbers
+- **History:** `ListView` with an adapter, row reuse, empty states
+- **Images:** resizing pictures before adding them, because memory use depends on pixels and not on file size
+- **Rotation:** keeping data in a `ViewModel`, because the activity is destroyed and rebuilt
+- **Quit confirmation:** handling Back with `OnBackPressedCallback`, `AlertDialog`
+- **Manifest:** every new screen has to be registered, or the app compiles but crashes when opening it

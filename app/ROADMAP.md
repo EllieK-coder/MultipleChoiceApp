@@ -140,34 +140,43 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 ## Stage 4: Robustness + content (Session 4, ~4h)
 
-### 12. Rotation + lifecycle 🟡 current
-- [ ] Rotating mid-test keeps: the same questions, the current index, the selected answer, the score, the remaining time
-- [ ] Questions are **not** re-randomised on rotation
-- [ ] The timer doesn't restart or duplicate on rotation
-- [ ] Decide what happens when the app goes to the background (a real exam clock keeps running)
+### 12. Rotation + lifecycle ✅
+- [x] Running test moved to `QuizViewModel`, which survives rotation
+- [x] Rotating mid-test keeps the questions, position, selected answer, score and remaining time
+- [x] Questions and answer order are **not** re-randomised on rotation
+- [x] Timer doesn't restart or duplicate: it counts down the time left, from `onStart` to `onStop`
+- [x] In the background the time keeps passing, and the test ends on return if it ran out
 
-**I will learn:** `onSaveInstanceState` (like the calculator) or `ViewModel`. Hint: storing the **end time** instead of "time left" makes both rotation and background easy
+**I learned:** `ViewModel` + `ViewModelProvider`, `onStart` / `onStop`, storing the start time instead of a countdown, `SystemClock.elapsedRealtime()`
 
-### 13. Back button during the test ⬜
-- [ ] Back mid-test asks "Quit the test?" (or is blocked)
-- [ ] Quitting doesn't save a result (or saves it as abandoned, your choice)
+### 13. Back button during the test ✅
+- [x] Back mid-test asks "Quit the test?"
+- [x] Visible Quit button on the quiz screen, opens the same question
+- [x] Quitting doesn't save a result
+- [x] The timer keeps running while the question is open
 
-**I will learn:** `OnBackPressedDispatcher` / `OnBackPressedCallback`, `AlertDialog`
+**I learned:** `OnBackPressedDispatcher` / `OnBackPressedCallback`, `AlertDialog`, `finish()` vs `finishTest()`
 
-### 14. Full question bank ⬜
-- [ ] 20+ questions, a mix of answer counts, several with images
-- [ ] Images small (resize to ~600px wide) to avoid memory crashes
-- [ ] Moved to JSON in `assets/` (if you chose that)
-- [ ] Image sources noted (Wikimedia Commons / public domain for paintings)
+### 14. Full question bank ✅
+- [x] 23 questions: 9 programming, 8 general knowledge, 6 with images
+- [x] Between 2 and 5 answers per question
+- [x] Images small (about 600px wide) to avoid memory crashes
+- [x] Test is now 10 questions in 5 minutes
+- [x] `QuestionBankTest`: 3 JUnit tests
+- [x] Image sources noted in the README
+- Kept as a Java class instead of JSON: simpler, and mistakes show up when it compiles
 
-**I will learn:** reading a file from `assets/`, `JSONArray` / `JSONObject`, looking up a drawable by name with `getIdentifier`
+**I learned:** splitting a class by topic, testing data for mistakes, how pixels affect memory
 
-### 15. Testing pass ⬜
-- [ ] Empty name on the form
-- [ ] Time runs out on the last question
-- [ ] Double-tapping Finish / Next fast
+### 15. Testing pass 🟡 current
+- [ ] Intro, form and result screens scroll in landscape (`ScrollView` + `fillViewport`)
+- [ ] Double-tapping Start test opens only one quiz (`singleTop`)
+- [ ] Empty name and spaces-only name on the form
+- [ ] Very long name on the result and history screens
+- [ ] Time runs out on the last question: one result, one history entry
+- [ ] Double-tapping Next / Finish fast
 - [ ] Rotation on **every** screen
-- [ ] Kill the app, reopen, check the history
+- [ ] Close the app, reopen, check the history
 - [ ] All JUnit tests pass
 
 ---
