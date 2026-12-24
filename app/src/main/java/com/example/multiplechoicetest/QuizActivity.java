@@ -2,14 +2,22 @@ package com.example.multiplechoicetest;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class QuizActivity extends AppCompatActivity {
 
@@ -22,6 +30,8 @@ public class QuizActivity extends AppCompatActivity {
     private TextView tvCounter;
     private TextView tvQuestion;
     private ImageView ivQuestion;
+    private RadioGroup rgAnswers;
+    private Button btnNext;
 
     private QuizEngine engine;
 
@@ -51,6 +61,14 @@ public class QuizActivity extends AppCompatActivity {
         tvCounter = findViewById(R.id.tv_counter);
         tvQuestion = findViewById(R.id.tv_question);
         ivQuestion = findViewById(R.id.iv_question);
+        rgAnswers = findViewById(R.id.rg_answers);
+        btnNext = findViewById(R.id.btn_next);
+
+        // Next only works while an answer is selected (-1 means nothing is)
+        rgAnswers.setOnCheckedChangeListener((group, checkedId) ->
+                btnNext.setEnabled(checkedId != -1));
+
+        btnNext.setOnClickListener(v -> submitSelectedAnswer());
 
         engine = new QuizEngine(QuestionBank.getAll(), QUESTIONS_PER_TEST);
         showCurrentQuestion();
@@ -70,5 +88,50 @@ public class QuizActivity extends AppCompatActivity {
         } else {
             ivQuestion.setVisibility(View.GONE);
         }
+
+        showAnswers(question);
+        btnNext.setText(engine.isLastQuestion() ? R.string.btn_finish : R.string.btn_next);
+    }
+
+    // Builds one RadioButton per answer, however many there are
+    private void showAnswers(Question question) {
+        rgAnswers.clearCheck();
+        rgAnswers.removeAllViews();
+
+        // Shuffle a copy: the question's own list can't be modified
+        List<String> answers = new ArrayList<>(question.getAnswers());
+        Collections.shuffle(answers);
+
+        for (String answer : answers) {
+            RadioButton button = new RadioButton(this);
+            button.setId(View.generateViewId());
+            button.setText(answer);
+            button.setTextSize(18);
+            rgAnswers.addView(button, new RadioGroup.LayoutParams(
+                    RadioGroup.LayoutParams.MATCH_PARENT,
+                    RadioGroup.LayoutParams.WRAP_CONTENT));
+        }
+    }
+
+    private void submitSelectedAnswer() {
+        RadioButton selected = findViewById(rgAnswers.getCheckedRadioButtonId());
+        if (selected == null) {
+            return;
+        }
+
+        engine.submitAnswer(selected.getText().toString());
+
+        if (engine.isFinished()) {
+            finishTest();
+        } else {
+            showCurrentQuestion();
+        }
+    }
+
+    // TEMPORARY: milestone 7 opens the result screen here
+    private void finishTest() {
+        Toast.makeText(this, "Score: " + engine.getScore() + "/" + engine.getTotal(),
+                Toast.LENGTH_LONG).show();
+        finish();
     }
 }
