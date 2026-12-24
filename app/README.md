@@ -8,16 +8,16 @@ MSc Computer Science and Applications (Πληροφορική και Εφαρμ�
 **Author:** Elianna Kalodimou ([@EllieK-coder](https://github.com/EllieK-coder))
 
 ## Status
-🟡 **Stage 2: The quiz**, in progress. Stage 1 and milestone 4 (quiz screen layout) done, milestone 5 (quiz engine) next. See [ROADMAP.md](ROADMAP.md).
+🟡 **Stage 3: Timer and saving results**, starting. Stages 1–2 done: a full test runs from intro to score. See [ROADMAP.md](../../../Downloads/ROADMAP.md).
 
 ## Requirements checklist
 - [x] Opens on an activity showing the developer's student details
 - [ ] Asks for and records the examinee's details _(asks ✅, saving comes in milestone 10)_
-- [ ] A fixed number of questions, picked at random from a question bank
-- [ ] Questions can have different numbers of answers, with exactly one correct answer each
-- [ ] Questions can include a related image
+- [x] A fixed number of questions, picked at random from a question bank
+- [x] Questions can have different numbers of answers, with exactly one correct answer each
+- [x] Questions can include a related image
 - [ ] The test runs on a time limit
-- [ ] The result is shown at the end of the test
+- [x] The result is shown at the end of the test
 - [ ] Saves and loads the examinee's name, the time of the test and the result
 
 ## Extra features
@@ -59,3 +59,6 @@ _Coming at the end._
 - **Examinee form:** `EditText` and `inputType` flags, trimming and validating input with `setError()`, guard clauses, passing data with Intent extras, `public static final` keys, renaming classes safely with Shift+F6
 - **Question model:** immutable classes, constructor validation, local unit tests vs instrumented tests
 - **Quiz screen:** fixed top and bottom with a scrolling middle, `GONE` vs `INVISIBLE`, one `showQuestion()` method for every question
+- **Quiz engine:** `Collections.shuffle` + `subList` for random questions without duplicates, calculating the score from the answers, testing logic without an emulator
+- **Runtime answers:** creating `RadioButton`s from Java, clearing a `RadioGroup` between questions, shuffling answers safely
+- **Result screen:** passing several values with Intent extras, using the back stack for "New test"

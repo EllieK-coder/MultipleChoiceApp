@@ -2,6 +2,7 @@ package com.example.multiplechoicetest;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -11,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -27,13 +29,21 @@ public class QuizActivity extends AppCompatActivity {
     // How many questions each test has (raise it when the bank grows)
     private static final int QUESTIONS_PER_TEST = 5;
 
+    // Time limit for the whole test, in milliseconds (2 minutes)
+    private static final long TEST_DURATION_MS = 2 * 60 * 1000;
+
+    // The timer turns red when this many seconds are left
+    private static final long WARNING_SECONDS = 30;
+
     private TextView tvCounter;
+    private TextView tvTimer;
     private TextView tvQuestion;
     private ImageView ivQuestion;
     private RadioGroup rgAnswers;
     private Button btnNext;
 
     private QuizEngine engine;
+    private CountDownTimer timer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +69,7 @@ public class QuizActivity extends AppCompatActivity {
         });
 
         tvCounter = findViewById(R.id.tv_counter);
+        tvTimer = findViewById(R.id.tv_timer);
         tvQuestion = findViewById(R.id.tv_question);
         ivQuestion = findViewById(R.id.iv_question);
         rgAnswers = findViewById(R.id.rg_answers);
@@ -72,6 +83,39 @@ public class QuizActivity extends AppCompatActivity {
 
         engine = new QuizEngine(QuestionBank.getAll(), QUESTIONS_PER_TEST);
         showCurrentQuestion();
+        startTimer();
+    }
+
+    // Stops the timer if the user leaves the quiz, so it can't fire later
+    @Override
+    protected void onDestroy() {
+        timer.cancel();
+        super.onDestroy();
+    }
+
+    private void startTimer() {
+        timer = new CountDownTimer(TEST_DURATION_MS, 1000) {
+            @Override
+            public void onTick(long millisLeft) {
+                showTimeLeft(millisLeft);
+            }
+
+            @Override
+            public void onFinish() {
+                finishTest();
+            }
+        };
+        timer.start();
+    }
+
+    private void showTimeLeft(long millisLeft) {
+        // Round up, so the last second shows 00:01 and not 00:00
+        long secondsLeft = (millisLeft + 999) / 1000;
+        tvTimer.setText(getString(R.string.timer_format, secondsLeft / 60, secondsLeft % 60));
+
+        if (secondsLeft <= WARNING_SECONDS) {
+            tvTimer.setTextColor(ContextCompat.getColor(this, R.color.timer_warning));
+        }
     }
 
     // Asks the engine where we are and puts that question on screen
@@ -128,8 +172,14 @@ public class QuizActivity extends AppCompatActivity {
         }
     }
 
-    // Opens the result screen and closes the quiz, so Back can't reopen it
+    // Called by the Finish button or by the timer. Opens the result and closes the quiz
     private void finishTest() {
+        // The test can end twice (Finish tapped as time runs out): only count the first
+        if (isFinishing()) {
+            return;
+        }
+        timer.cancel();
+
         Intent intent = new Intent(this, ResultActivity.class);
         intent.putExtra(ResultActivity.EXTRA_NAME,
                 getIntent().getStringExtra(EXTRA_EXAMINEE_NAME));

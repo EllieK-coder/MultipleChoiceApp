@@ -64,7 +64,7 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 - [x] Bank loads in the app without crashing (quiz screen shows "Question 5/5")
 - [ ] Real painting added to `res/drawable/` (placeholder image for now)
 
-**I will learn:** modelling data in a plain Java class, `List<>`, drawable resource ids (`R.drawable.x` is an `int`)
+**I learned:** modelling data in a plain Java class, `List<>`, drawable resource ids (`R.drawable.x` is an `int`)
 
 ---
 
@@ -80,33 +80,33 @@ Legend: ✅ done · 🟡 current · ⬜ not started
 
 **I learned:** `layout_weight` for a flexible middle zone, `tools:text`, string placeholders (`%1$d`), `ImageView`, `View.VISIBLE` vs `View.GONE`, `RadioGroup`, `ScrollView`
 
-### 5. Quiz engine (plain Java, like `CalculatorEngine`) 🟡 current
-- [ ] `QuizEngine` class with **no Android imports**
-- [ ] Picks N random questions from the bank (no duplicates, N ≤ bank size)
-- [ ] Keeps track of the current index, the chosen answers and the score
-- [ ] Methods along the lines of: current question, submit answer, has next, is finished, get score
-- [ ] JUnit tests: random selection gives N unique questions, scoring is correct, behaves at the last question
+### 5. Quiz engine (plain Java, like `CalculatorEngine`) ✅
+- [x] `QuizEngine` class with **no Android imports**
+- [x] Picks N random questions from the bank (no duplicates, N ≤ bank size)
+- [x] Keeps track of the current index, the chosen answers and the score
+- [x] Methods along the lines of: current question, submit answer, has next, is finished, get score
+- [x] JUnit tests: random selection gives N unique questions, scoring is correct, behaves at the last question
 
-**I will learn:** `Collections.shuffle`, `subList`, separating logic from UI again, JUnit
+**I learned:** `Collections.shuffle`, `subList`, separating logic from UI again, JUnit
 
-### 6. Answers built at runtime ⬜
-- [ ] For each question: clear the `RadioGroup`, then create one `RadioButton` per answer
-- [ ] Works with 2 answers and with 5
-- [ ] Next stays disabled until an answer is selected (if you chose "no skipping")
-- [ ] Image shown or hidden per question
+### 6. Answers built at runtime ✅
+- [x] For each question: clear the `RadioGroup`, then create one `RadioButton` per answer
+- [x] Works with 2 answers and with 5
+- [x] Next stays disabled until an answer is selected (if you chose "no skipping")
+- [x] Image shown or hidden per question
 
-**I will learn:** creating views from Java (`new RadioButton(this)`), `removeAllViews()`, `setOnCheckedChangeListener`, `View.generateViewId()`
+**I learned:** creating views from Java (`new RadioButton(this)`), `removeAllViews()`, `setOnCheckedChangeListener`, `View.generateViewId()`
 
-### 7. End-to-end run ⬜
-- [ ] Finish on the last question opens a simple result screen with the score
-- [ ] Name and score passed through Intent extras
-- [ ] **Milestone: a full test runs from intro to score.** Commit and push
+### 7. End-to-end run ✅
+- [x] Finish on the last question opens a simple result screen with the score
+- [x] Name and score passed through Intent extras
+- [x] **Milestone: a full test runs from intro to score.** Commit and push
 
 ---
 
 ## Stage 3: Timer + saving results (Session 3, ~4h)
 
-### 8. Timer ⬜
+### 8. Timer 🟡 current
 - [ ] `CountDownTimer` for the whole test, shown as `mm:ss`
 - [ ] When time runs out: the test ends automatically and goes to the results (unanswered = wrong)
 - [ ] Finishing early **cancels** the timer (otherwise it fires later and opens a second results screen)
