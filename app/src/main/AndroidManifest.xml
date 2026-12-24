@@ -25,16 +25,19 @@
             android:name=".ExamineeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- singleTop: a double tap can't open a second copy -->
         <activity
             android:name=".QuizActivity"
             android:exported="false"
+            android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ResultActivity"
             android:exported="false" />
         <activity
             android:name=".HistoryActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:launchMode="singleTop" />
     </application>
 
 </manifest>
